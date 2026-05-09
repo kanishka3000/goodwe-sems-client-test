@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: prod
 
     steps:
       - name: Checkout repository
@@ -24,7 +25,7 @@ jobs:
 
       - name: Run solar test
         env:
-          GOODWE_USERNAME: ${{ secrets.GOODWE_USERNAME }}
-          GOODWE_PASSWORD: ${{ secrets.GOODWE_PASSWORD }}
-          GOODWE_STATION_ID: ${{ secrets.GOODWE_STATION_ID }}
+          GOODWE_USERNAME: ${{ vars.GOODWE_USERNAME }}
+          GOODWE_PASSWORD: ${{ vars.GOODWE_PASSWORD }}
+          GOODWE_STATION_ID: ${{ vars.GOODWE_STATION_ID }}
         run: npm test
