@@ -1,0 +1,30 @@
+name: Solar Values Test
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run solar test
+        env:
+          GOODWE_USERNAME: ${{ secrets.GOODWE_USERNAME }}
+          GOODWE_PASSWORD: ${{ secrets.GOODWE_PASSWORD }}
+          GOODWE_STATION_ID: ${{ secrets.GOODWE_STATION_ID }}
+        run: npm test
